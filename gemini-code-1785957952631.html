@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Dia dos Pais - Geremias Ferreira de Souza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Estrutura do Cartão */
+        .card-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            padding: 35px 20px;
+        }
+
+        .card-header h1 {
+            font-size: 2.1rem;
+            margin-bottom: 5px;
+        }
+
+        .card-header .father-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-top: 5px;
+        }
+
+        .card-header .card-date {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 5px;
+            font-family: sans-serif;
+        }
+
+        .card-body {
+            padding: 30px 25px;
+            color: #333;
+        }
+
+        .message {
+            line-height: 1.7;
+            color: #444;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .song-box {
+            background: #f4f7f9;
+            border-left: 4px solid #1e3c72;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+
+        .song-box h3 {
+            font-size: 1rem;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .song-box blockquote {
+            font-style: italic;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Área do Player de Música */
+        .player-area {
+            margin: 20px 0;
+        }
+
+        .btn-audio {
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(30, 60, 114, 0.3);
+        }
+
+        .btn-audio:hover {
+            background-color: #2a5298;
+            transform: scale(1.03);
+        }
+
+        .video-container {
+            margin-top: 15px;
+            display: none;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-footer {
+            background: #fafafa;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            font-size: 0.85rem;
+            color: #777;
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card-header">
+            <h1>Feliz Dia dos Pais</h1>
+            <div class="father-name">Geremias Ferreira de Souza</div>
+            <div class="card-date">🗓️ 09/08/2026</div>
+        </div>
+
+        <div class="card-body">
+            <p class="message">
+                Pai, hoje é dia de celebrar a sua vida e tudo o que você representa para nós. Obrigado por ser essa referência de fé, cuidado, sabedoria e força na nossa jornada.
+            </p>
+
+            <div class="song-box">
+                <h3>🎵 Uma canção para você:</h3>
+                <blockquote>
+                    "Tens a minha vida em Tuas mãos..." <br>
+                    <small>— <strong>Tens</strong> (Ozeias de Paula)</small>
+                </blockquote>
+            </div>
+
+            <div class="player-area">
+                <button class="btn-audio" onclick="tocarMusica()" id="btnPlay">
+                    ▶️ Tocar Música
+                </button>
+
+                <div class="video-container" id="playerContainer">
+                    <iframe 
+                        id="ytPlayer"
+                        src="https://www.youtube.com/embed/A6YO8JEWAfA?enablejsapi=1" 
+                        title="Tens - Ozeias de Paula" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <p class="message" style="margin-top: 20px;">
+                Que o Senhor continue a guardar a sua vida, a renovar as suas forças a cada dia e a encher você de paz, saúde e alegria!
+            </p>
+        </div>
+
+        <div class="card-footer">
+            Feito especialmente para você com muito amor ❤️
+        </div>
+    </div>
+
+    <script>
+        var tocando = false;
+
+        function tocarMusica() {
+            var container = document.getElementById("playerContainer");
+            var btn = document.getElementById("btnPlay");
+            var iframe = document.getElementById("ytPlayer");
+
+            if (!tocando) {
+                container.style.display = "block";
+                iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                btn.innerHTML = "⏸️ Pausar / Ocultar";
+                btn.style.backgroundColor = "#d9534f";
+                tocando = true;
+            } else {
+                iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                btn.innerHTML = "▶️ Tocar Música";
+                btn.style.backgroundColor = "#1e3c72";
+                tocando = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
